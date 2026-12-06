@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="id"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMDE5NjA2NTk5NDIwODU5MDYyMSIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2ZkYzQwNWY4YTQ5OTAxYTNfcGVyZW5jYW5hYW5fcGVtYmVsYWphcmFuX2FpLmh0bWwtMjIxIn0sImV4cCI6MTc5NjUyNzg2MCwiaWF0IjoxNzk2NTI0MjYwLCJhbGciOiJSUzI1NiJ9.SeV5L4cKMTEFu-jvs72pcTpt5kLherB7N5gz_DzymSooUTbx2WfXvl7KOa8mRsMBIlERtBdmg0tMozhNTxy8LejvVqlsahPlBZ9cDAWRE7A_HkOYZGdV80y_OBJS51WU2Q6g2r0AvBLdQYBjwYz1Stf61szyidMGE2kw7M99B7w61CZyXSPTvXdXVzNRRgf4N-YcfIIWB_SVPzDAnCK6LHbVhMzK3suTUJfHLThKI8eF_qscdoOL_J5souUiMwGBkWYdgdBQfjWVs7QHk21clsRXsWUfGkYKUo5eQ85i0hnW2wiSyU0YrluX75B2_Dl-U5NfeeXOOX-Htsir7OPHvQ","c_fdc405f8a49901a3_perencanaan_pembelajaran_ai.html-221")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Perencanaan Pembelajaran Kurikulum Merdeka AI</title>
+    <!-- Memuat Tailwind CSS untuk tata letak modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Memuat Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Pengaturan khusus saat mencetak dokumen (Print / Save as PDF) */
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .document-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+            textarea, input {
+                border: none !important;
+                resize: none !important;
+                background: transparent !important;
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.right-5{right:1.25rem}.top-5{top:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.h-8{height:2rem}.w-1\/3{width:33.333333%}.w-1\/4{width:25%}.w-8{width:2rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-900{--tw-bg-opacity:1;background-color:rgb(49 46 129 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-indigo-50{--tw-gradient-from:#eef2ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(238 242 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-700{--tw-gradient-from:#4338ca var(--tw-gradient-from-position);--tw-gradient-to:rgb(67 56 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-700{--tw-gradient-to:rgb(29 78 216 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1d4ed8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-50{--tw-gradient-to:#eff6ff var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-sky-600{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pl-3{padding-left:0.75rem}.pt-3{padding-top:0.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:from-indigo-700:hover{--tw-gradient-from:#4338ca var(--tw-gradient-from-position);--tw-gradient-to:rgb(67 56 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-blue-700:hover{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-indigo-300:focus{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:bg-blue-50\/50:focus{background-color:rgb(239 246 255 / 0.5)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-10{padding:2.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pl-12{padding-left:3rem}.sm\:pl-6{padding-left:1.5rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Notifikasi Toast / Message Box (Pengganti alert) -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Header Aplikasi -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-sky-600 text-white shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-graduation-cap text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">EduPlan AI Merdeka</h1>
+                    <p class="text-xs sm:text-sm text-blue-100">Generator Perencanaan Pembelajaran Mendalam (Deep Learning)</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="resetForm()" class="px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-sm font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Reset
+                </button>
+                <button onclick="downloadAppHTML()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-code"></i> Unduh HTML
+                </button>
+                <button onclick="exportToWord()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-file-word"></i> Unduh Word (.doc)
+                </button>
+                <button onclick="window.print()" class="px-4 py-2 bg-white text-indigo-700 hover:bg-blue-50 rounded-xl text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak / PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Panel Kiri: Asisten Generator AI & Form Identitas (No Print) -->
+            <div class="lg:col-span-5 space-y-6 no-print">
+                
+                <!-- Kartu Generator AI -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-50 to-blue-50 px-6 py-4 border-b border-indigo-100 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+                                <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                            </span>
+                            <h2 class="font-bold text-slate-800">Asisten Generator AI</h2>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 bg-indigo-100 text-indigo-700 rounded-full">Otomatis</span>
+                    </div>
+                    
+                    <div class="p-6 space-y-4">
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Isi informasi dasar di bawah ini, lalu klik tombol <strong>Generate Perencanaan AI</strong> untuk menyusun seluruh komponen Identifikasi, Desain, Pengalaman Belajar, dan Asesmen secara otomatis.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Jenjang &amp; Fase</label>
+                                <select id="aiJenjang" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                    <option value="PAUD (Fase Fondasi)">PAUD (Fase Fondasi)</option>
+                                    <option value="SD Kelas 1-2 (Fase A)">SD Kelas 1-2 (Fase A)</option>
+                                    <option value="SD Kelas 3-4 (Fase B)">SD Kelas 3-4 (Fase B)</option>
+                                    <option value="SD Kelas 5-6 (Fase C)" selected="">SD Kelas 5-6 (Fase C)</option>
+                                    <option value="SMP Kelas 7-9 (Fase D)">SMP Kelas 7-9 (Fase D)</option>
+                                    <option value="SMA/SMK Kelas 10 (Fase E)">SMA/SMK Kelas 10 (Fase E)</option>
+                                    <option value="SMA/SMK Kelas 11-12 (Fase F)">SMA/SMK Kelas 11-12 (Fase F)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Mata Pelajaran</label>
+                                <input type="text" id="aiMapel" placeholder="Contoh: IPAS / Matematika" value="Ilmu Pengetahuan Alam dan Sosial (IPAS)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Topik / Materi Pembelajaran</label>
+                            <input type="text" id="aiTopik" placeholder="Contoh: Ekosistem dan Jaring-Jaring Makanan" value="Ekosistem dan Keseimbangan Lingkungan" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Alokasi Waktu</label>
+                                <input type="text" id="aiWaktu" placeholder="Contoh: 2 x 35 Menit" value="2 x 35 Menit (1 Pertemuan)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Model / Pendekatan</label>
+                                <select id="aiModel" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                    <option value="Problem Based Learning (PBL)">Problem Based Learning (PBL)</option>
+                                    <option value="Project Based Learning (PjBL)">Project Based Learning (PjBL)</option>
+                                    <option value="Discovery / Inquiry Learning">Discovery / Inquiry Learning</option>
+                                    <option value="Pembelajaran Berdiferensiasi">Pembelajaran Berdiferensiasi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan / Kondisi Kelas (Opsional)</label>
+                            <textarea id="aiCatatan" rows="2" placeholder="Contoh: Sebagian murid visual, tersedia proyektor dan lingkungan kebun sekolah..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
+                        </div>
+
+                        <button id="btnGenerateAI" onclick="generateWithAI()" class="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Generate Perencanaan AI</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Data Profil Pembelajaran & Pengesahan (TTD) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center gap-2.5">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-700 text-white">
+                            <i class="fa-solid fa-id-card text-sm"></i>
+                        </span>
+                        <h2 class="font-bold text-slate-800">Profil Pembelajaran &amp; Pengesahan</h2>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Satuan Pendidikan</label>
+                                <input type="text" id="inSekolah" oninput="syncPreview()" value="SD Negeri 1 Nusantara" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun Pelajaran</label>
+                                <input type="text" id="inTahun" oninput="syncPreview()" value="2026 / 2027" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Penyusun (Guru)</label>
+                                <input type="text" id="inGuru" oninput="syncPreview()" value="Budi Santoso, S.Pd." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP Guru</label>
+                                <input type="text" id="inNipGuru" oninput="syncPreview()" value="19880512 201503 1 004" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas / Semester</label>
+                                <input type="text" id="inKelas" oninput="syncPreview()" value="V (Lima) / Ganjil" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat &amp; Tanggal TTD</label>
+                                <input type="text" id="inTempatTgl" oninput="syncPreview()" value="Jeneponto, 6 Desember 2026" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kepala Sekolah</label>
+                                <input type="text" id="inKepsek" oninput="syncPreview()" value="Hj. Siti Aminah, M.Pd." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP Kepala Sekolah</label>
+                                <input type="text" id="inNipKepsek" oninput="syncPreview()" value="19750817 200012 2 002" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Panel Kanan: Dokumen Perencanaan Pembelajaran (Editable & Siap Cetak) -->
+            <div class="lg:col-span-7">
+                <!-- Banner Info Edit -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-4 flex items-center justify-between text-xs text-amber-800 no-print">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-amber-600 text-base"></i>
+                        <span><strong>Mode Kolaboratif:</strong> Anda dapat mengedit teks langsung di dalam lembar dokumen di bawah ini sebelum mencetak atau mengunduh ke Word.</span>
+                    </div>
+                </div>
+
+                <!-- Lembar Dokumen Utama -->
+                <div id="printableDocument" class="document-sheet bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 space-y-6">
+                    
+                    <!-- Kop Judul Dokumen -->
+                    <div class="text-center border-b-2 border-slate-800 pb-4">
+                        <h2 class="text-lg sm:text-xl font-bold uppercase tracking-wide text-slate-900">PERENCANAAN PEMBELAJARAN KURIKULUM MERDEKA</h2>
+                        <p class="text-sm font-medium text-slate-600 mt-1" id="docSubJudul">Pendekatan Pembelajaran Mendalam (Deep Learning)</p>
+                    </div>
+
+                    <!-- BAGIAN A: PROFIL PEMBELAJARAN (IDENTITAS) -->
+                    <section>
+                        <div class="bg-indigo-900 text-white px-4 py-2 rounded-lg font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <span>A. PROFIL PEMBELAJARAN (IDENTITAS)</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm border-collapse border border-slate-300">
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold w-1/3">Satuan Pendidikan</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outSekolah">SD Negeri 1 Nusantara</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold">Nama Penyusun</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outGuru">Budi Santoso, S.Pd.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold">Tahun Pelajaran</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outTahun">2026 / 2027</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold">Jenjang / Fase</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outJenjang">SD Kelas 5-6 (Fase C)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold">Kelas / Semester</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outKelas">V (Lima) / Ganjil</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold">Mata Pelajaran</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outMapel">Ilmu Pengetahuan Alam dan Sosial (IPAS)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold">Topik / Materi Pokok</td>
+                                        <td class="border border-slate-300 px-3 py-2 font-medium text-indigo-900" id="outTopik">Ekosistem dan Keseimbangan Lingkungan</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 bg-slate-50 px-3 py-2 font-semibold">Alokasi Waktu</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outWaktu">2 x 35 Menit (1 Pertemuan)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN B: IDENTIFIKASI -->
+                    <section class="space-y-3">
+                        <div class="bg-indigo-900 text-white px-4 py-2 rounded-lg font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <span>B. IDENTIFIKASI</span>
+                        </div>
+                        
+                        <div class="border border-slate-300 rounded-xl p-4 space-y-4">
+                            <div>
+                                <h4 class="font-bold text-sm text-indigo-950 mb-1">1. Identifikasi Kesiapan Murid</h4>
+                                <div id="outKesiapanMurid" contenteditable="true" class="text-sm text-slate-700 leading-relaxed p-2 rounded-lg hover:bg-slate-50 focus:bg-blue-50/50 focus:outline-none border border-transparent focus:border-indigo-300">
+                                    • <strong>Pengetahuan Awal:</strong> Murid telah mengenal berbagai jenis makhluk hidup (hewan dan tumbuhan) di lingkungan sekitar rumah dan sekolah.<br>
+                                    • <strong>Minat &amp; Gaya Belajar:</strong> Murid memiliki ketertarikan tinggi pada pengamatan langsung di alam terbuka, diskusi kelompok visual (gambar/video), dan aktivitas berbasis proyek mini.<br>
+                                    • <strong>Kebutuhan Belajar:</strong> Diperlukan visualisasi konkret mengenai hubungan saling ketergantungan antar makhluk hidup dan pendampingan bertahap dalam menganalisis dampak perubahan lingkungan.
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-3">
+                                <h4 class="font-bold text-sm text-indigo-950 mb-1">2. Karakteristik Materi Pelajaran</h4>
+                                <div id="outKarakteristikMateri" contenteditable="true" class="text-sm text-slate-700 leading-relaxed p-2 rounded-lg hover:bg-slate-50 focus:bg-blue-50/50 focus:outline-none border border-transparent focus:border-indigo-300">
+                                    • <strong>Jenis Pengetahuan:</strong> Konseptual (komponen biotik-abiotik, rantai makanan) dan Prosedural (menganalisis alur energi dan memecahkan masalah ketidakseimbangan ekosistem).<br>
+                                    • <strong>Relevansi Kontekstual:</strong> Sangat dekat dengan kehidupan sehari-hari murid, seperti fenomena sawah, kebun sekolah, atau sungai di sekitar tempat tinggal.<br>
+                                    • <strong>Tingkat Kesulitan:</strong> Sedang; membutuhkan kemampuan berpikir sistemik (sebab-akibat) ketika salah satu komponen ekosistem terganggu.
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-3">
+                                <h4 class="font-bold text-sm text-indigo-950 mb-2">3. Dimensi Profil Lulusan (8 Dimensi Pembelajaran Mendalam)</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs" id="dimensiContainer">
+                                    <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                                        <input type="checkbox" id="dim_keimanan" checked="" class="rounded text-indigo-600">
+                                        <span>Keimanan &amp; Ketakwaan terhadap Tuhan YME</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                                        <input type="checkbox" id="dim_kewargaan" class="rounded text-indigo-600">
+                                        <span>Kewargaan</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                                        <input type="checkbox" id="dim_kritis" checked="" class="rounded text-indigo-600">
+                                        <span>Penalaran Kritis</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                                        <input type="checkbox" id="dim_kreativitas" checked="" class="rounded text-indigo-600">
+                                        <span>Kreativitas</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                                        <input type="checkbox" id="dim_kolaborasi" checked="" class="rounded text-indigo-600">
+                                        <span>Kolaborasi</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                                        <input type="checkbox" id="dim_kemandirian" class="rounded text-indigo-600">
+                                        <span>Kemandirian</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                                        <input type="checkbox" id="dim_kesehatan" class="rounded text-indigo-600">
+                                        <span>Kesehatan</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                                        <input type="checkbox" id="dim_komunikasi" checked="" class="rounded text-indigo-600">
+                                        <span>Komunikasi</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN C: DESAIN PEMBELAJARAN -->
+                    <section class="space-y-3">
+                        <div class="bg-indigo-900 text-white px-4 py-2 rounded-lg font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <span>C. DESAIN PEMBELAJARAN</span>
+                        </div>
+
+                        <div class="border border-slate-300 rounded-xl p-4 space-y-4">
+                            <div>
+                                <h4 class="font-bold text-sm text-indigo-950 mb-1">1. Tujuan Pembelajaran</h4>
+                                <div id="outTujuanPembelajaran" contenteditable="true" class="text-sm text-slate-700 leading-relaxed p-2 rounded-lg hover:bg-slate-50 focus:bg-blue-50/50 focus:outline-none border border-transparent focus:border-indigo-300">
+                                    1. Melalui pengamatan lingkungan dan studi kasus, murid mampu menganalisis hubungan antar komponen biotik dan abiotik dalam suatu ekosistem dengan tepat.<br>
+                                    2. Melalui diskusi kelompok kolaboratif, murid mampu merancang bagan jaring-jaring makanan serta memprediksi dampak yang terjadi jika salah satu komponen ekosistem mengalami kepunahan.<br>
+                                    3. Murid mampu mempresentasikan gagasan solusi nyata dalam menjaga keseimbangan ekosistem di lingkungan sekitar secara percaya diri.
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-3">
+                                <h4 class="font-bold text-sm text-indigo-950 mb-2">2. Kerangka Pembelajaran</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-indigo-700 uppercase block mb-1">a. Praktik Pedagogis</span>
+                                        <div id="outPedagogis" contenteditable="true" class="text-xs text-slate-700 leading-relaxed focus:outline-none">
+                                            Menggunakan model Problem Based Learning (PBL) dengan strategi pembelajaran berdiferensiasi konten dan produk, diskusi kelompok kecil, serta eksplorasi lapangan.
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-indigo-700 uppercase block mb-1">b. Kemitraan Pembelajaran</span>
+                                        <div id="outKemitraan" contenteditable="true" class="text-xs text-slate-700 leading-relaxed focus:outline-none">
+                                            Kolaborasi antar murid dalam kelompok heterogen, melibatkan petugas kebersihan/penjaga kebun sekolah sebagai narasumber lingkungan, serta dukungan orang tua untuk pengamatan di rumah.
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-indigo-700 uppercase block mb-1">c. Lingkungan Pembelajaran</span>
+                                        <div id="outLingkungan" contenteditable="true" class="text-xs text-slate-700 leading-relaxed focus:outline-none">
+                                            Ruang kelas yang fleksibel untuk kerja kelompok, taman/kebun sekolah sebagai laboratorium alam nyata, serta iklim kelas yang aman, inklusif, dan saling menghargai pendapat.
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                        <span class="text-xs font-bold text-indigo-700 uppercase block mb-1">d. Pemanfaatan Digital</span>
+                                        <div id="outDigital" contenteditable="true" class="text-xs text-slate-700 leading-relaxed focus:outline-none">
+                                            Video animasi interaktif ekosistem melalui proyektor, kuis diagnostik interaktif (Quizizz/Kahoot), dan pembuatan poster digital menggunakan Canva/aplikasi gambar sederhana.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN D: PENGALAMAN BELAJAR -->
+                    <section class="space-y-3">
+                        <div class="bg-indigo-900 text-white px-4 py-2 rounded-lg font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <span>D. PENGALAMAN BELAJAR (BERKESADARAN, BERMAKNA, MENGGEMBIRAKAN)</span>
+                        </div>
+
+                        <div class="border border-slate-300 rounded-xl p-4 space-y-4">
+                            <!-- Awal / Pendahuluan -->
+                            <div class="border-l-4 border-sky-500 pl-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <h4 class="font-bold text-sm text-slate-900">1. Kegiatan Awal (10 Menit)</h4>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">Prinsip: Berkesadaran &amp; Menggembirakan</span>
+                                </div>
+                                <div id="outKegiatanAwal" contenteditable="true" class="text-sm text-slate-700 leading-relaxed p-1.5 rounded hover:bg-slate-50 focus:outline-none">
+                                    • Guru menyapa murid dengan hangat, berdoa bersama, dan mengajak murid melakukan teknik pernapasan sadar (<em>mindful breathing</em>) selama 1 menit agar hadir seutuhnya.<br>
+                                    • Melakukan <em>ice breaking</em> "Tebak Suara &amp; Gerak Hewan" untuk membangun suasana menggembirakan.<br>
+                                    • <strong>Apersepsi &amp; Pertanyaan Pemantik:</strong> Guru menampilkan gambar sawah yang dipenuhi hama tikus karena ular punah, lalu bertanya: <em>"Mengapa hilangnya satu jenis hewan bisa membuat petani gagal panen?"</em>
+                                </div>
+                            </div>
+
+                            <!-- Inti (Memahami, Mengaplikasi, Merefleksi) -->
+                            <div class="border-l-4 border-indigo-600 pl-3 border-t border-slate-100 pt-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <h4 class="font-bold text-sm text-slate-900">2. Kegiatan Inti (50 Menit)</h4>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Prinsip: Bermakna, Berkesadaran &amp; Menggembirakan</span>
+                                </div>
+                                <div id="outKegiatanInti" contenteditable="true" class="text-sm text-slate-700 leading-relaxed p-1.5 rounded hover:bg-slate-50 focus:outline-none">
+                                    • <strong>Memahami (Eksplorasi Konsep):</strong> Murid diajak mengamati ekosistem mini di taman sekolah secara berkelompok, mencatat komponen biotik dan abiotik yang ditemukan, serta mengaitkannya dengan video singkat alur energi.<br>
+                                    • <strong>Mengaplikasi (Pemecahan Masalah Kontekstual):</strong> Setiap kelompok menerima kartu studi kasus masalah lingkungan nyata (misal: penggunaan pestisida berlebih atau sampah plastik di sungai). Murid menyusun bagan jaring-jaring makanan dan merumuskan solusi.<br>
+                                    • <strong>Merefleksi (Presentasi &amp; Umpan Balik):</strong> Kelompok mempresentasikan karyanya melalui metode <em>Gallery Walk</em> (kunjung karya). Kelompok lain memberikan apresiasi stiker bintang dan pertanyaan kritis.
+                                </div>
+                            </div>
+
+                            <!-- Penutup -->
+                            <div class="border-l-4 border-emerald-500 pl-3 border-t border-slate-100 pt-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <h4 class="font-bold text-sm text-slate-900">3. Kegiatan Penutup (10 Menit)</h4>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Prinsip: Berkesadaran &amp; Bermakna</span>
+                                </div>
+                                <div id="outKegiatanPenutup" contenteditable="true" class="text-sm text-slate-700 leading-relaxed p-1.5 rounded hover:bg-slate-50 focus:outline-none">
+                                    • Murid bersama guru menyimpulkan pembelajaran hari ini mengenai pentingnya menjaga keseimbangan alam sebagai wujud syukur kepada Tuhan.<br>
+                                    • <strong>Refleksi Diri:</strong> Murid menuliskan satu komitmen aksi nyata menjaga lingkungan pada kertas sticky notes dan menempelkannya di "Pohon Komitmen Kelas".<br>
+                                    • Guru menginformasikan rencana kegiatan pertemuan berikutnya dan menutup kelas dengan doa.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN E: ASESMEN PEMBELAJARAN -->
+                    <section class="space-y-3">
+                        <div class="bg-indigo-900 text-white px-4 py-2 rounded-lg font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <span>E. ASESMEN PEMBELAJARAN</span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm border-collapse border border-slate-300">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-800">
+                                        <th class="border border-slate-300 px-3 py-2 text-left w-1/4">Tahap Asesmen</th>
+                                        <th class="border border-slate-300 px-3 py-2 text-left w-1/4">Teknik &amp; Bentuk</th>
+                                        <th class="border border-slate-300 px-3 py-2 text-left">Fokus Penilaian &amp; Instrumen</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-slate-300 px-3 py-2 font-semibold bg-slate-50">1. Asesmen pada Awal Pembelajaran</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outAsesmenAwalTeknik" contenteditable="true">Tanya jawab lisan &amp; Kuis singkat (Diagnostik Kognitif)</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outAsesmenAwalFokus" contenteditable="true">Mengidentifikasi pengetahuan awal murid tentang makhluk hidup dan peranannya di alam (Instrumen: 3 soal pemantik bergambar).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 px-3 py-2 font-semibold bg-slate-50">2. Asesmen pada Proses Pembelajaran</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outAsesmenProsesTeknik" contenteditable="true">Observasi kinerja &amp; Penilaian teman sejawat (Formatif)</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outAsesmenProsesFokus" contenteditable="true">Mengamati kemampuan kolaborasi, penalaran kritis saat diskusi kelompok, dan keaktifan bertanya (Instrumen: Lembar observasi &amp; rubrik diskusi).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 px-3 py-2 font-semibold bg-slate-50">3. Asesmen pada Akhir Pembelajaran</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outAsesmenAkhirTeknik" contenteditable="true">Penilaian Produk &amp; Presentasi (Sumatif Lingkup Materi)</td>
+                                        <td class="border border-slate-300 px-3 py-2" id="outAsesmenAkhirFokus" contenteditable="true">Menilai ketepatan bagan jaring-jaring makanan, logika analisis dampak lingkungan, dan kejelasan komunikasi (Instrumen: Rubrik penilaian proyek/poster).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN F: PENGESAHAN / TANDA TANGAN -->
+                    <section class="pt-6 mt-6 border-t border-slate-200">
+                        <div class="grid grid-cols-2 gap-8 text-sm text-slate-800">
+                            <!-- Kolom Kepala Sekolah -->
+                            <div class="text-center sm:text-left sm:pl-6">
+                                <p class="mb-1">Mengetahui,</p>
+                                <p class="font-semibold mb-16">Kepala Sekolah</p>
+                                <p class="font-bold underline" id="outKepsek">Hj. Siti Aminah, M.Pd.</p>
+                                <p class="text-xs text-slate-600">NIP. <span id="outNipKepsek">19750817 200012 2 002</span></p>
+                            </div>
+
+                            <!-- Kolom Guru Penyusun -->
+                            <div class="text-center sm:text-left sm:pl-12">
+                                <p class="mb-1" id="outTempatTgl">Jeneponto, 6 Desember 2026</p>
+                                <p class="font-semibold mb-16">Guru Mata Pelajaran / Kelas</p>
+                                <p class="font-bold underline" id="outGuruTTD">Budi Santoso, S.Pd.</p>
+                                <p class="text-xs text-slate-600">NIP. <span id="outNipGuru">19880512 201503 1 004</span></p>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Script Logika Aplikasi & Integrasi Gemini AI -->
+    <script>
+        // Fungsi menampilkan notifikasi toast pengganti alert()
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                info: 'bg-indigo-600 text-white border-indigo-700',
+                warning: 'bg-amber-500 text-white border-amber-600'
+            };
+
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info',
+                warning: 'fa-triangle-exclamation'
+            };
+
+            toast.className = `${colors[type]} border px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-x-0 pointer-events-auto`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type]} text-base"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Sinkronisasi input identitas dengan lembar pratinjau
+        function syncPreview() {
+            document.getElementById('outSekolah').textContent = document.getElementById('inSekolah').value || '-';
+            document.getElementById('outTahun').textContent = document.getElementById('inTahun').value || '-';
+            document.getElementById('outGuru').textContent = document.getElementById('inGuru').value || '-';
+            document.getElementById('outGuruTTD').textContent = document.getElementById('inGuru').value || '-';
+            document.getElementById('outNipGuru').textContent = document.getElementById('inNipGuru').value || '-';
+            document.getElementById('outKelas').textContent = document.getElementById('inKelas').value || '-';
+            document.getElementById('outTempatTgl').textContent = document.getElementById('inTempatTgl').value || '-';
+            document.getElementById('outKepsek').textContent = document.getElementById('inKepsek').value || '-';
+            document.getElementById('outNipKepsek').textContent = document.getElementById('inNipKepsek').value || '-';
+            
+            document.getElementById('outJenjang').textContent = document.getElementById('aiJenjang').value || '-';
+            document.getElementById('outMapel').textContent = document.getElementById('aiMapel').value || '-';
+            document.getElementById('outTopik').textContent = document.getElementById('aiTopik').value || '-';
+            document.getElementById('outWaktu').textContent = document.getElementById('aiWaktu').value || '-';
+        }
+
+        // Fungsi memanggil Gemini API dengan Exponential Backoff dan Structured JSON Output
+        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (err) {
+                    if (i === retries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        async function generateWithAI() {
+            const jenjang = document.getElementById('aiJenjang').value;
+            const mapel = document.getElementById('aiMapel').value.trim();
+            const topik = document.getElementById('aiTopik').value.trim();
+            const waktu = document.getElementById('aiWaktu').value.trim();
+            const model = document.getElementById('aiModel').value;
+            const catatan = document.getElementById('aiCatatan').value.trim();
+
+            if (!mapel || !topik) {
+                showToast('Harap isi Mata Pelajaran dan Topik Pembelajaran terlebih dahulu.', 'warning');
+                return;
+            }
+
+            syncPreview();
+
+            const btn = document.getElementById('btnGenerateAI');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>AI Sedang Menyusun Perencanaan...</span>`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+
+            const systemPrompt = `Anda adalah pakar kurikulum pendidikan Indonesia yang ahli dalam menyusun Perencanaan Pembelajaran Kurikulum Merdeka berbasis Pendekatan Pembelajaran Mendalam (Deep Learning). 
+Susun konten yang praktis, konkret, berpusat pada murid, menggunakan bahasa Indonesia baku dan pedagogis. Gunakan format bullet points (•) dengan tag HTML <br> untuk baris baru agar rapi saat ditampilkan di dokumen.`;
+
+            const userQuery = `Buatkan perangkat perencanaan pembelajaran lengkap untuk:
+- Jenjang/Fase: ${jenjang}
+- Mata Pelajaran: ${mapel}
+- Topik/Materi: ${topik}
+- Alokasi Waktu: ${waktu}
+- Model Pembelajaran: ${model}
+- Catatan Tambahan: ${catatan || 'Tidak ada'}
+
+Pastikan mencakup:
+1. Identifikasi kesiapan murid (pengetahuan awal, minat, kebutuhan).
+2. Karakteristik materi pelajaran (jenis pengetahuan, relevansi, tingkat kesulitan).
+3. Pilihan dimensi profil lulusan yang paling relevan (dari 8 dimensi: keimanan, kewargaan, kritis, kreativitas, kolaborasi, kemandirian, kesehatan, komunikasi).
+4. Tujuan pembelajaran yang terukur.
+5. Kerangka pembelajaran: praktik pedagogis, kemitraan pembelajaran, lingkungan pembelajaran, dan pemanfaatan digital.
+6. Pengalaman belajar yang mengintegrasikan prinsip berkesadaran (mindful), bermakna (meaningful), dan menggembirakan (joyful) pada tahap awal, inti (memahami, mengaplikasi, merefleksi), dan penutup.
+7. Asesmen pada awal, proses, dan akhir pembelajaran.`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            kesiapanMurid: { type: "STRING" },
+                            karakteristikMateri: { type: "STRING" },
+                            dimensiRelevan: {
+                                type: "ARRAY",
+                                items: { type: "STRING" },
+                                description: "Pilih minimal 3 dari: keimanan, kewargaan, kritis, kreativitas, kolaborasi, kemandirian, kesehatan, komunikasi"
+                            },
+                            tujuanPembelajaran: { type: "STRING" },
+                            praktikPedagogis: { type: "STRING" },
+                            kemitraanPembelajaran: { type: "STRING" },
+                            lingkunganPembelajaran: { type: "STRING" },
+                            pemanfaatanDigital: { type: "STRING" },
+                            kegiatanAwal: { type: "STRING" },
+                            kegiatanInti: { type: "STRING" },
+                            kegiatanPenutup: { type: "STRING" },
+                            asesmenAwalTeknik: { type: "STRING" },
+                            asesmenAwalFokus: { type: "STRING" },
+                            asesmenProsesTeknik: { type: "STRING" },
+                            asesmenProsesFokus: { type: "STRING" },
+                            asesmenAkhirTeknik: { type: "STRING" },
+                            asesmenAkhirFokus: { type: "STRING" }
+                        },
+                        required: [
+                            "kesiapanMurid", "karakteristikMateri", "dimensiRelevan",
+                            "tujuanPembelajaran", "praktikPedagogis", "kemitraanPembelajaran",
+                            "lingkunganPembelajaran", "pemanfaatanDigital", "kegiatanAwal",
+                            "kegiatanInti", "kegiatanPenutup", "asesmenAwalTeknik",
+                            "asesmenAwalFokus", "asesmenProsesTeknik", "asesmenProsesFokus",
+                            "asesmenAkhirTeknik", "asesmenAkhirFokus"
+                        ]
+                    }
+                }
+            };
+
+            try {
+                const result = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) throw new Error("Respons AI kosong.");
+
+                const data = JSON.parse(rawText);
+
+                // Memasukkan hasil AI ke dalam dokumen
+                document.getElementById('outKesiapanMurid').innerHTML = data.kesiapanMurid;
+                document.getElementById('outKarakteristikMateri').innerHTML = data.karakteristikMateri;
+                document.getElementById('outTujuanPembelajaran').innerHTML = data.tujuanPembelajaran;
+                document.getElementById('outPedagogis').innerHTML = data.praktikPedagogis;
+                document.getElementById('outKemitraan').innerHTML = data.kemitraanPembelajaran;
+                document.getElementById('outLingkungan').innerHTML = data.lingkunganPembelajaran;
+                document.getElementById('outDigital').innerHTML = data.pemanfaatanDigital;
+                document.getElementById('outKegiatanAwal').innerHTML = data.kegiatanAwal;
+                document.getElementById('outKegiatanInti').innerHTML = data.kegiatanInti;
+                document.getElementById('outKegiatanPenutup').innerHTML = data.kegiatanPenutup;
+                document.getElementById('outAsesmenAwalTeknik').innerHTML = data.asesmenAwalTeknik;
+                document.getElementById('outAsesmenAwalFokus').innerHTML = data.asesmenAwalFokus;
+                document.getElementById('outAsesmenProsesTeknik').innerHTML = data.asesmenProsesTeknik;
+                document.getElementById('outAsesmenProsesFokus').innerHTML = data.asesmenProsesFokus;
+                document.getElementById('outAsesmenAkhirTeknik').innerHTML = data.asesmenAkhirTeknik;
+                document.getElementById('outAsesmenAkhirFokus').innerHTML = data.asesmenAkhirFokus;
+
+                // Update Centang Dimensi Profil Lulusan
+                const allDims = ['keimanan', 'kewargaan', 'kritis', 'kreativitas', 'kolaborasi', 'kemandirian', 'kesehatan', 'komunikasi'];
+                allDims.forEach(dim => {
+                    const cb = document.getElementById(`dim_${dim}`);
+                    if (cb) {
+                        cb.checked = data.dimensiRelevan.some(item => item.toLowerCase().includes(dim));
+                    }
+                });
+
+                showToast('Perencanaan pembelajaran berhasil disusun oleh AI!', 'success');
+            } catch (error) {
+                console.error(error);
+                showToast('Gagal terhubung ke AI. Silakan coba beberapa saat lagi.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            }
+        }
+
+        // Fungsi Export ke Microsoft Word (.doc)
+        function exportToWord() {
+            const topik = document.getElementById('outTopik').textContent.trim() || 'Perencanaan_Pembelajaran';
+            const filename = `Perencanaan_Pembelajaran_${topik.replace(/[^a-zA-Z0-9]/g, '_')}.doc`;
+
+            // Mengambil dimensi yang dicentang untuk diformat rapi di Word
+            const dimLabels = [];
+            document.querySelectorAll('#dimensiContainer input[type="checkbox"]').forEach(cb => {
+                const labelText = cb.nextElementSibling.textContent.trim();
+                dimLabels.push(`${cb.checked ? '☑' : '☐'} ${labelText}`);
+            });
+
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Perencanaan Pembelajaran Kurikulum Merdeka</title>
+                    <style>
+                        body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; line-height: 1.4; color: #000; }
+                        h2 { text-align: center; font-size: 14pt; margin-bottom: 4pt; }
+                        .subtitle { text-align: center; font-size: 11pt; margin-bottom: 16pt; color: #333; }
+                        .section-title { background-color: #1e1b4b; color: #ffffff; font-weight: bold; padding: 6pt 8pt; margin-top: 14pt; margin-bottom: 6pt; font-size: 11pt; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 10pt; }
+                        th, td { border: 1px solid #666; padding: 6pt 8pt; vertical-align: top; text-align: left; }
+                        th { background-color: #f1f5f9; font-weight: bold; }
+                        .bg-label { background-color: #f8fafc; font-weight: bold; width: 32%; }
+                        .ttd-table td { border: none; padding-top: 24pt; width: 50%; }
+                    </style>
+                </head>
+                <body>
+                    <h2>PERENCANAAN PEMBELAJARAN KURIKULUM MERDEKA</h2>
+                    <div class="subtitle">Pendekatan Pembelajaran Mendalam (Deep Learning)</div>
+
+                    <div class="section-title">A. PROFIL PEMBELAJARAN (IDENTITAS)</div>
+                    <table>
+                        <tr><td class="bg-label">Satuan Pendidikan</td><td>${document.getElementById('outSekolah').innerHTML}</td></tr>
+                        <tr><td class="bg-label">Nama Penyusun</td><td>${document.getElementById('outGuru').innerHTML}</td></tr>
+                        <tr><td class="bg-label">Tahun Pelajaran</td><td>${document.getElementById('outTahun').innerHTML}</td></tr>
+                        <tr><td class="bg-label">Jenjang / Fase</td><td>${document.getElementById('outJenjang').innerHTML}</td></tr>
+                        <tr><td class="bg-label">Kelas / Semester</td><td>${document.getElementById('outKelas').innerHTML}</td></tr>
+                        <tr><td class="bg-label">Mata Pelajaran</td><td>${document.getElementById('outMapel').innerHTML}</td></tr>
+                        <tr><td class="bg-label">Topik / Materi Pokok</td><td><strong>${document.getElementById('outTopik').innerHTML}</strong></td></tr>
+                        <tr><td class="bg-label">Alokasi Waktu</td><td>${document.getElementById('outWaktu').innerHTML}</td></tr>
+                    </table>
+
+                    <div class="section-title">B. IDENTIFIKASI</div>
+                    <table>
+                        <tr><td class="bg-label">1. Identifikasi Kesiapan Murid</td><td>${document.getElementById('outKesiapanMurid').innerHTML}</td></tr>
+                        <tr><td class="bg-label">2. Karakteristik Materi Pelajaran</td><td>${document.getElementById('outKarakteristikMateri').innerHTML}</td></tr>
+                        <tr><td class="bg-label">3. Dimensi Profil Lulusan</td><td>${dimLabels.join('<br>')}</td></tr>
+                    </table>
+
+                    <div class="section-title">C. DESAIN PEMBELAJARAN</div>
+                    <table>
+                        <tr><td class="bg-label">1. Tujuan Pembelajaran</td><td>${document.getElementById('outTujuanPembelajaran').innerHTML}</td></tr>
+                        <tr><td class="bg-label">2a. Praktik Pedagogis</td><td>${document.getElementById('outPedagogis').innerHTML}</td></tr>
+                        <tr><td class="bg-label">2b. Kemitraan Pembelajaran</td><td>${document.getElementById('outKemitraan').innerHTML}</td></tr>
+                        <tr><td class="bg-label">2c. Lingkungan Pembelajaran</td><td>${document.getElementById('outLingkungan').innerHTML}</td></tr>
+                        <tr><td class="bg-label">2d. Pemanfaatan Digital</td><td>${document.getElementById('outDigital').innerHTML}</td></tr>
+                    </table>
+
+                    <div class="section-title">D. PENGALAMAN BELAJAR (BERKESADARAN, BERMAKNA, MENGGEMBIRAKAN)</div>
+                    <table>
+                        <tr><td class="bg-label">1. Kegiatan Awal<br><em>(Berkesadaran & Menggembirakan)</em></td><td>${document.getElementById('outKegiatanAwal').innerHTML}</td></tr>
+                        <tr><td class="bg-label">2. Kegiatan Inti<br><em>(Memahami, Mengaplikasi, Merefleksi)</em></td><td>${document.getElementById('outKegiatanInti').innerHTML}</td></tr>
+                        <tr><td class="bg-label">3. Kegiatan Penutup<br><em>(Berkesadaran & Bermakna)</em></td><td>${document.getElementById('outKegiatanPenutup').innerHTML}</td></tr>
+                    </table>
+
+                    <div class="section-title">E. ASESMEN PEMBELAJARAN</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">Tahap Asesmen</th>
+                                <th style="width: 25%;">Teknik & Bentuk</th>
+                                <th>Fokus Penilaian & Instrumen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Awal Pembelajaran</strong></td>
+                                <td>${document.getElementById('outAsesmenAwalTeknik').innerHTML}</td>
+                                <td>${document.getElementById('outAsesmenAwalFokus').innerHTML}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Proses Pembelajaran</strong></td>
+                                <td>${document.getElementById('outAsesmenProsesTeknik').innerHTML}</td>
+                                <td>${document.getElementById('outAsesmenProsesFokus').innerHTML}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Akhir Pembelajaran</strong></td>
+                                <td>${document.getElementById('outAsesmenAkhirTeknik').innerHTML}</td>
+                                <td>${document.getElementById('outAsesmenAkhirFokus').innerHTML}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table class="ttd-table">
+                        <tr>
+                            <td>
+                                Mengetahui,<br>
+                                <strong>Kepala Sekolah</strong><br><br><br><br>
+                                <u><strong>${document.getElementById('outKepsek').innerHTML}</strong></u><br>
+                                NIP. ${document.getElementById('outNipKepsek').innerHTML}
+                            </td>
+                            <td>
+                                ${document.getElementById('outTempatTgl').innerHTML}<br>
+                                <strong>Guru Mata Pelajaran / Kelas</strong><br><br><br><br>
+                                <u><strong>${document.getElementById('outGuruTTD').innerHTML}</strong></u><br>
+                                NIP. ${document.getElementById('outNipGuru').innerHTML}
+                            </td>
+                        </tr>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('Dokumen berhasil diunduh dalam format Word (.doc)!', 'success');
+        }
+
+        // Fungsi Reset Input
+        function resetForm() {
+            document.getElementById('aiMapel').value = '';
+            document.getElementById('aiTopik').value = '';
+            document.getElementById('aiCatatan').value = '';
+            syncPreview();
+            showToast('Input topik dan mata pelajaran telah dikosongkan.', 'info');
+        }
+
+        // Fungsi Mengunduh Kode HTML Aplikasi Secara Utuh
+        function downloadAppHTML() {
+            try {
+                // Menghapus toast sementara agar tidak ikut tersimpan di file HTML
+                const toastContainer = document.getElementById('toastContainer');
+                const savedToasts = toastContainer.innerHTML;
+                toastContainer.innerHTML = '';
+
+                // Mengambil seluruh struktur HTML halaman saat ini
+                const fullHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                
+                // Mengembalikan toast jika ada
+                toastContainer.innerHTML = savedToasts;
+
+                const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Generator_Perencanaan_Pembelajaran_Kurikulum_Merdeka_AI.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast('File aplikasi HTML berhasil diunduh ke perangkat Anda!', 'success');
+            } catch (error) {
+                console.error(error);
+                showToast('Terjadi kesalahan saat mengunduh file HTML.', 'error');
+            }
+        }
+
+        // Inisialisasi awal saat halaman dimuat
+        window.onload = function() {
+            syncPreview();
+        };
+    </script>
+
+</body></html>
